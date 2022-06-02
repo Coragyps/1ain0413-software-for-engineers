@@ -1,0 +1,62 @@
+>>> import pandas as pd
+>>> writer=pd.ExcelWriter('demo.xlsx',engine='xlsxwriter')
+>>> writer.save()
+>>> data=pd.dataframe({'Name': ['A', 'B', 'C', 'D'],)
+  File "<stdin>", line 1
+    data=pd.dataframe({'Name': ['A', 'B', 'C', 'D'],)
+                                                    ^
+SyntaxError: closing parenthesis ')' does not match opening parenthesis '{'
+>>>                    'Age': [10, 0, 30, 50]}
+  File "<stdin>", line 1
+    'Age': [10, 0, 30, 50]}
+IndentationError: unexpected indent
+>>> read=pd.read_excel(r'Super Bowl Wins.xlsx')
+>>> print(read)
+                          NFL Team  Number of Wins
+0               Kansas City Chiefs               7
+1              Pittsburgh Steelers               6
+2             New England Patriots               6
+3              San Francisco 49ers               5
+4                   Dallas Cowboys               5
+5                Green Bay Packers               4
+6                  New York Giants               4
+7                   Denver Broncos               3
+8         Washington Football Team               3
+9    Los Angeles / Oakland Raiders               3
+10  Baltimore / Indianapolis Colts               2
+11                Baltimore Ravens               2
+12                  Miami Dolphins               2
+13            Tampa Bay Buccaneers               2
+14                   New York Jets               1
+15              New Orleans Saints               1
+16    Los Angeles / St. Louis Rams               1
+17                   Chicago Bears               1
+18                Seattle Seahawks               1
+19             Philadelphia Eagles               1
+>>> data=pd.DataFrame(read)
+>>> data.to_excel(writer,sheet_name='hojaG')
+>>> writer.save()
+
+
+
+
+
+>>> import pandas as pd
+>>> writer=pd.ExcelWriter('demo2.xlsx',engine='xlsxwriter')
+>>> read=pd.read_excel(r'Super Bowl Wins.xlsx')
+>>> data=pd.DataFrame(read)
+>>> data.to_excel(writer,sheet_name='hojaG')
+>>> writer.save()
+
+
+wb = openpyxl.load_workbook(filename = filename)
+tab = openpyxl.worksheet.table.Table(displayName="df", ref=f'A1:{chr(len(df.columns)+64)}{len(df)+1}')
+wb[sheetname].add_table(tab)
+wb.save(filename)
+
+workbook=writer.book
+worksheet=writer.sheets['Data']
+chart=workbook.add_chart({'type':'column'})
+
+
+
